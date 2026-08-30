@@ -16,7 +16,9 @@ export async function createCheckoutPayment(amountCents, currency = 'usd') {
       body: new URLSearchParams({
         amount: String(amountCents),
         currency,
-        'payment_method_types[]': 'card',
+        // Stripe changelog: payment_method_types[] on POST /v1/payment_intents is
+        // deprecated in favor of automatic_payment_methods[enabled] (sunset 2026-10-15).
+        'automatic_payment_methods[enabled]': 'true',
       }),
     });
     return await res.json();
