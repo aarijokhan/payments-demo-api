@@ -1,0 +1,8 @@
+{
+  "name": "payments-demo-api",
+  "version": "1.0.0",
+  "description": "Sample checkout service calling Stripe, Twilio, and Auth0 directly over fetch.",
+  "type": "module",
+  "private": false,
+  "license": "MIT"
+}
